@@ -58,7 +58,9 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         prefs = getSharedPreferences("bozza", MODE_PRIVATE);
-        setContentView(buildUi());
+        View ui = buildUi();
+        setContentView(ui);
+        Insets.applySystemBarsPadding(ui);
         loadDraft();
     }
 
@@ -77,6 +79,7 @@ public class MainActivity extends Activity {
     private View buildUi() {
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
+        scroll.setClipToPadding(false);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(dp(16), dp(12), dp(16), dp(32));

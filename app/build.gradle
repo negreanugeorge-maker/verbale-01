@@ -3,32 +3,32 @@ plugins {
 }
 
 android {
-    namespace 'it.verbale.sopralluogo'
-    compileSdk 34
+    namespace = 'it.verbale.sopralluogo'
+    compileSdk = 37
 
     defaultConfig {
-        applicationId 'it.verbale.sopralluogo'
-        minSdk 26
-        targetSdk 33
-        versionCode 1
-        versionName '1.0'
+        applicationId = 'it.verbale.sopralluogo'
+        minSdk = 26
+        targetSdk = 37
+        versionCode = 2
+        versionName = '1.1'
     }
 
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled = false
             // Firmato con la chiave di debug: va bene per installazione diretta (sideload)
-            signingConfig signingConfigs.debug
+            signingConfig = signingConfigs.debug
         }
     }
 
     lint {
-        abortOnError false
-        checkReleaseBuilds false
+        abortOnError = false
+        checkReleaseBuilds = false
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 }

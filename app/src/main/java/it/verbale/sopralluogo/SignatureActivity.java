@@ -67,6 +67,17 @@ public class SignatureActivity extends Activity {
         root.addView(bar);
 
         setContentView(root);
+        Insets.applySystemBarsPadding(root);
+        if (android.os.Build.VERSION.SDK_INT >= 30) {
+            getWindow().getDecorView().post(() -> {
+                android.view.WindowInsetsController c = getWindow().getInsetsController();
+                if (c != null) {
+                    int light = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                            | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                    c.setSystemBarsAppearance(light, light);
+                }
+            });
+        }
     }
 
     private void save() {
